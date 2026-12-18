@@ -275,7 +275,8 @@
     <div class="wrap nav">
       <a class="brand" href="#top">Russell Everson / Network Lab</a>
       <nav aria-label="Page sections">
-        <a href="#lab-roadmap">Lab roadmap</a><a href="#architecture">Architecture</a><a href="#physical-switch">Physical VLANs</a><a href="#deployment">Deployment</a><a href="#troubleshooting">Troubleshooting</a><a href="#ospf">OSPF lab</a><a href="#wireshark">Wireshark</a><a href="#recent-work">Latest work</a><a href="#education">Education</a><a href="#next">Next steps</a><a href="#contact">Contact</a>
+        <a href="#lab-roadmap">Lab roadmap</a><a href="#architecture">Architecture</a><a href="#physical-switch">Physical VLANs</a><a href="#deployment">Deployment</a><a href="#troubleshooting">Troubleshooting</a><a href="#ospf">OSPF lab</a><a href="#wireshark">Wireshark</a><a href="#ad-software-lab">AD &amp; software</a>
+        <a href="#recent-work">Latest work</a><a href="#education">Education</a><a href="#next">Next steps</a><a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -369,6 +370,18 @@
         <article class="card"><p class="tag">Configured · Ports</p><h3>Access ports and uplink</h3><p>Assigned port 2 to VLAN 10; ports 3–4 to VLAN 20; ports 5–6 to VLAN 30; port 7 to VLAN 40; and port 8 to trunk mode. Port 1 remains an access port on VLAN 1.</p></article>
       </div>
       <div class="callout" style="margin-top:24px"><strong>Validation still pending:</strong> Test connectivity and isolation with physical clients, verify trunk VLAN allowances and tagging, and attach a lab access point for the Guest VLAN. These results are not yet claimed as completed.</div>
+    </section>
+
+    <section id="ad-software-lab" class="section" aria-labelledby="ad-software-title">
+      <p class="eyebrow">Verified hands-on lab / December 17, 2026</p>
+      <h2 id="ad-software-title">Active Directory, permissions, and software deployment</h2>
+      <p class="section-intro">Configured identity and access on DC01 and tested the results from the domain-joined Lab1 Windows client. These are home lab exercises with verified user and application outcomes.</p>
+      <div class="grid">
+        <article class="card"><p class="tag">Verified · Domain sign-in</p><h3>Users, groups, and organizational units</h3><p>Created the Training OU, a practice user, and the Training-Users global security group. Added the user to the group, successfully signed in to Lab1 with the domain account, and confirmed group membership in the sign-in session using <code>whoami /groups</code>.</p></article>
+        <article class="card"><p class="tag">Verified · Least privilege</p><h3>Read-only network share</h3><p>Configured share and NTFS permissions on TrainingShare for Training-Users while retaining administrator and SYSTEM access. From Lab1, verified that the practice user could open and read the shared text file but was denied permission to save a new file to the share.</p></article>
+        <article class="card"><p class="tag">Verified · Group Policy deployment</p><h3>Installed and launched 7-Zip</h3><p>Created a Software-Test OU and moved Lab1 into it. Granted Domain Computers read access to the installer share, linked a computer-based GPO to the test OU, and assigned the x64 MSI through a UNC network path. Refreshed policy, restarted Lab1, and verified that 7-Zip File Manager installed and launched.</p></article>
+      </div>
+      <div class="callout"><strong>Scope and next validation:</strong> Software deployment was verified on one Windows client. A repeatable imaging-to-domain-join workflow is planned. Physical laptop access from the Cisco client subnet to the virtual server subnet remains unresolved; end-to-end routing is not claimed as complete.</div>
     </section>
 
     <section id="recent-work" class="section" aria-labelledby="recent-work-title">
@@ -513,7 +526,7 @@
       </div>
     </section>
   </main>
-  <footer><div class="wrap">Russell Everson · Home infrastructure lab · Updated November 2026</div></footer>  
+  <footer><div class="wrap">Russell Everson · Home infrastructure lab · Updated December 17, 2026</div></footer>  
   <p style="text-align:center; padding:24px;">
   <a href="./packet-demo.html">
     Try the Interactive Network Demo →    
