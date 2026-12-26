@@ -327,9 +327,110 @@
 
         <h2>Happy New Year!</h2>
 
+<div class="patriotic-flag" role="img" aria-label="American flag">
+    🇺🇸
+</div>
+
+<style>
+.patriotic-flag {
+    font-size: 65px;
+    line-height: 1.2;
+    display: inline-block;
+    animation: flag-wave 3s ease-in-out infinite;
+}
+
+@keyframes flag-wave {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .patriotic-flag {
+        animation: none;
+    }
+}
+</style>
+
         <div class="newyear-year">2027</div>
 
         <p>New challenges. New opportunities. New connections.</p>
+
+<div style="margin:20px 0;">
+
+    <button id="anthem-button"
+        onclick="toggleAnthem()"
+        style="background:#102440;
+               color:#f5d58a;
+               border:1px solid #f5d58a;
+               border-radius:8px;
+               padding:12px 20px;
+               cursor:pointer;
+               font-size:16px;">
+
+        ▶ Play National Anthem
+
+    </button>
+
+</div>
+
+<details style="max-width:600px;
+                margin:15px auto;
+                color:#ffffff;
+                text-align:center;">
+
+    <summary style="color:#f5d58a;
+                    cursor:pointer;
+                    font-weight:bold;">
+        The Story Behind Our National Anthem
+    </summary>
+
+    <h3>The Star-Spangled Banner</h3>
+
+    <p>
+        On September 14, 1814, during the War of 1812,
+        Francis Scott Key saw the American flag still
+        flying above Fort McHenry following a British
+        bombardment.
+    </p>
+
+    <p>
+        Inspired by that moment, he wrote the words
+        that would become our national anthem.
+    </p>
+
+    <p>
+        On March 3, 1931, The Star-Spangled Banner
+        officially became the national anthem
+        of the United States.
+    </p>
+
+    <p style="color:#f5d58a;">
+        A symbol of courage, perseverance,
+        freedom and national pride.
+    </p>
+
+    <a href="https://www.si.edu/spotlight/flag-day"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="color:#9bcaff;">
+        Learn more at the Smithsonian
+    </a>
+
+</details>
+
+<div style="color:#f5d58a;
+            font-size:18px;
+            font-weight:bold;
+            margin:15px 0 5px;">
+    Proud to Have Served. Ready to Serve Again.
+</div>
+
+<div style="color:#ffffff;
+            font-size:14px;
+            margin-bottom:15px;">
+    United States Air Force Veteran<br>
+    Honoring all who have served our great nation.
+</div>
 
         <p>Networking · Cybersecurity · Innovation</p>
 
@@ -380,7 +481,10 @@
 
             const x = canvas.width * (0.08 + Math.random() * 0.84);
             const y = canvas.height * (0.1 + Math.random() * 0.55);
-            const hue = Math.random() * 360;
+           const patrioticColors = [0, 220, 45, -1];
+const hue = patrioticColors[
+    Math.floor(Math.random() * patrioticColors.length)
+];
 
             for (let i = 0; i < 65; i++) {
 
@@ -407,7 +511,9 @@
             p.vy += 0.025;
             p.life -= 0.012;
 
-            ctx.fillStyle =
+            ctx.fillStyle = p.hue === -1
+    ? `rgba(255,255,255,${p.life})`
+    : `hsla(${p.hue},95%,70%,${p.life})`;
                 `hsla(${p.hue},95%,70%,${p.life})`;
 
             ctx.beginPath();
@@ -1160,6 +1266,73 @@ approvedData.quickResponse = form.elements.quickResponse.checked;
 //if(!seen&&(!location.hash||location.hash==="#top")){gate.hidden=false;document.body.style.overflow="hidden";document.getElementById("xmas-on").focus()}
  compact();
 })();
+</script>
+
+<script>
+let anthemContext = null;
+let anthemPlaying = false;
+let anthemTimer = null;
+
+function toggleAnthem() {
+    const button = document.getElementById("anthem-button");
+
+    if (anthemPlaying) {
+        clearTimeout(anthemTimer);
+        anthemContext.close();
+        anthemPlaying = false;
+        button.textContent = "▶ Play National Anthem";
+        return;
+    }
+
+    anthemContext = new (window.AudioContext ||
+                         window.webkitAudioContext)();
+
+    anthemPlaying = true;
+    button.textContent = "■ Stop National Anthem";
+
+    const melody = [
+        [392,1], [329.63,1], [261.63,2],
+        [329.63,2], [392,2], [523.25,4],
+        [659.25,1], [587.33,1], [523.25,2],
+        [329.63,2], [369.99,2], [392,4],
+        [392,0.5], [392,0.5], [659.25,3],
+        [587.33,1], [523.25,2], [493.88,4],
+        [440,1], [493.88,1], [523.25,2],
+        [523.25,2], [392,2], [329.63,2],
+        [261.63,4]
+    ];
+
+    let time = anthemContext.currentTime;
+    const tempo = 0.35;
+
+    melody.forEach(([frequency, duration]) => {
+        const oscillator = anthemContext.createOscillator();
+        const volume = anthemContext.createGain();
+
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+
+        volume.gain.setValueAtTime(0, time);
+        volume.gain.linearRampToValueAtTime(0.2, time + 0.03);
+        volume.gain.linearRampToValueAtTime(
+            0, time + duration * tempo
+        );
+
+        oscillator.connect(volume);
+        volume.connect(anthemContext.destination);
+
+        oscillator.start(time);
+        oscillator.stop(time + duration * tempo);
+
+        time += duration * tempo;
+    });
+
+    anthemTimer = setTimeout(() => {
+        anthemContext.close();
+        anthemPlaying = false;
+        button.textContent = "▶ Play National Anthem";
+    }, (time - anthemContext.currentTime) * 1000 + 100);
+}
 </script>
 
 </body>
